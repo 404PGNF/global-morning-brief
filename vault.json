@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-26T14:06:58.975Z",
+  "latest_date": "2026-12-26",
+  "issue_count": 1,
+  "slots": [
+    {
+      "date": "2026-12-26",
+      "salt": "btN1iysp1/vPHByC/FE+cw==",
+      "iterations": 210000,
+      "iv": "MsKlX4Szz4YcizqX",
+      "ct": "REuvr+/PDyW9uJKgD56OA20D+7/INYgZdAI5wqYB70gqe/hNAWSz+hyLbfwaolp8"
+    }
+  ],
+  "archive_index": {
+    "iv": "YMEKkGC86qKiZ9L8",
+    "ct": "PxZ+hqErn578uVkXrTi0Q6Cv550TMUxCYFPTCwt6A6LfsMcQGeJl8AjplqVe00HoYJu4ow9frRznei/ly5RAlHD/L8/ucrmpnF31DEY2u+E5zwJ9iMZdpTqWDLfuX+QYE1qxhTjl9ZofFt5pbr11SPsbsML1RG4NCEaWLG/jJ5IDPQ2d6f7AEhjb24UOrQMR8ouB8JaeVNtjBBsV/ZyDEMp4UfEf17iFMnURBUP98gXQr55Mkic4Q8JGcou8eNpgos/4I6umgvUiL9WSBMnm1pYul1HP281hDpFax4j9hg39jYd92VCtXDG2+VYLYJM7SlMjcPGXiECWKRKL5QyS43E1Kw=="
+  }
+}

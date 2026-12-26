@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>全球事务晨报｜专属私密阅览室</title>
+  <style>
+    :root {
+      --bg: #FAF8F4;
+      --surface: #FFFFFF;
+      --surface-soft: #F5F1E8;
+      --navy: #14213D;
+      --navy-light: #24365C;
+      --ink: #222A35;
+      --muted: #5C6776;
+      --terracotta: #B84A39;
+      --terracotta-soft: #FDF2F0;
+      --gold: #C2A268;
+      --border: #E5DFD2;
+      --shadow: 0 10px 30px rgba(20, 33, 61, 0.06);
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      --base-size: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: var(--base-size);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.font-sm { --base-size: 14.5px; }
+    body.font-md { --base-size: 16px; }
+    body.font-lg { --base-size: 18px; }
+
+    a { color: var(--terracotta); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ================= PASSCODE GATE ================= */
+    #gate-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(184, 74, 57, 0.07), transparent 36%),
+        radial-gradient(circle at 88% 85%, rgba(20, 33, 61, 0.07), transparent 40%),
+        var(--bg);
+    }
+
+    .gate-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 14px;
+      padding: 40px 34px 34px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .gate-kicker {
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .gate-title {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 8px;
+      letter-spacing: 0.06em;
+    }
+
+    .gate-subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 0 26px;
+    }
+
+    .gate-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      color: var(--navy);
+      margin-bottom: 24px;
+    }
+
+    .gate-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2E8B57;
+      display: inline-block;
+    }
+
+    .gate-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .gate-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: -6px;
+    }
+
+    .gate-input {
+      width: 100%;
+      padding: 13px 16px;
+      font-size: 17px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-align: center;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #FFFEFC;
+      color: var(--navy);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .gate-input:focus {
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 3px rgba(184, 74, 57, 0.12);
+    }
+
+    .gate-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .gate-btn:hover { background: var(--navy-light); }
+    .gate-btn:active { transform: translateY(1px); }
+    .gate-btn:disabled { opacity: 0.65; cursor: wait; }
+
+    .gate-error {
+      min-height: 20px;
+      font-size: 13px;
+      color: var(--terracotta);
+      text-align: center;
+    }
+
+    .gate-footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ================= APP SHELL ================= */
+    #app-shell {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 248, 244, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--navy);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--terracotta);
+      background: var(--terracotta-soft);
+    }
+
+    .badge-count {
+      background: var(--terracotta);
+      color: #fff;
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .brand-center {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    .brand-date {
+      font-size: 13px;
+      color: var(--terracotta);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .font-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .font-toggle button {
+      border: none;
+      background: transparent;
+      padding: 6px 9px;
+      font-size: 12.5px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .font-toggle button.active {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* ================= ARCHIVE SIDEBAR ================= */
+    .sidebar-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 33, 61, 0.35);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .sidebar-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .archive-sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 340px;
+      max-width: 88vw;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      z-index: 60;
+      transform: translateX(-100%);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 12px 0 36px rgba(20, 33, 61, 0.14);
+    }
+
+    .archive-sidebar.open {
+      transform: translateX(0);
+    }
+
+    .sidebar-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-soft);
+    }
+
+    .sidebar-header h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      color: var(--navy);
+    }
+
+    .sidebar-search-wrap {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-search {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13.5px;
+      background: var(--bg);
+      color: var(--ink);
+      outline: none;
+    }
+
+    .sidebar-search:focus { border-color: var(--terracotta); }
+
+    .sidebar-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .archive-item {
+      border: 1px solid var(--border);
+      border-left: 3px solid transparent;
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: #fff;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+
+    .archive-item:hover {
+      border-color: #D2C8B6;
+      background: #FDFBF7;
+    }
+
+    .archive-item.active {
+      border-color: var(--terracotta);
+      border-left: 4px solid var(--terracotta);
+      background: var(--terracotta-soft);
+    }
+
+    .archive-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .archive-date {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .archive-count {
+      font-size: 11.5px;
+      color: var(--muted);
+      background: var(--surface-soft);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .archive-headline {
+      font-size: 13px;
+      color: var(--ink);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .sidebar-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface-soft);
+    }
+
+    /* ================= MAIN MAGAZINE CONTAINER ================= */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Cover Masthead */
+    .cover-card {
+      background: var(--navy);
+      color: #FAF8F4;
+      border-radius: 16px;
+      padding: 36px 36px 30px;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .cover-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(184, 74, 57, 0.28), transparent 70%);
+      pointer-events: none;
+    }
+
+    .cover-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(250, 248, 244, 0.18);
+      font-size: 13px;
+      color: #D8D2C5;
+    }
+
+    .cover-badge {
+      background: var(--terracotta);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .cover-kicker {
+      color: #E8B88A;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
+    .cover-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 3.6vw, 34px);
+      line-height: 1.32;
+      margin: 0 0 14px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .cover-deck {
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: #D5DCE6;
+      margin: 0 0 24px;
+      max-width: 820px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .stat-val {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+
+    .stat-lbl {
+      font-size: 12px;
+      color: #C7D0DD;
+      margin-top: 3px;
+    }
+
+    /* Section Headings */
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 34px 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--navy);
+    }
+
+    .sec-head h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      color: var(--navy);
+      letter-spacing: 0.03em;
+    }
+
+    .sec-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* 30s Overview */
+    .overview-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--terracotta);
+      border-radius: 12px;
+      padding: 20px 24px;
+      box-shadow: 0 4px 16px rgba(20, 33, 61, 0.03);
+    }
+
+    .overview-list {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .overview-list li::marker {
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    /* Core Deep Dives */
+    .core-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .core-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      box-shadow: 0 4px 16px rgba(20, 33, 61, 0.03);
+    }
+
+    .card-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .pill-num {
+      background: var(--navy);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+
+    .pill-code {
+      background: var(--surface-soft);
+      color: var(--navy);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .pill-imp {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .pill-imp.high {
+      background: var(--terracotta-soft);
+      color: var(--terracotta);
+      border: 1px solid rgba(184, 74, 57, 0.25);
+    }
+
+    .pill-imp.mid {
+      background: #EEF2F7;
+      color: #364B6B;
+      border: 1px solid #D4DDE8;
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 10px;
+      line-height: 1.4;
+    }
+
+    .card-body {
+      margin: 0 0 14px;
+      color: var(--ink);
+    }
+
+    .sources-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .sources-label {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .source-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      font-size: 12px;
+      transition: all 0.15s;
+    }
+
+    .source-chip:hover {
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+      background: var(--terracotta-soft);
+      text-decoration: none;
+    }
+
+    /* Filter Toolbar */
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .filter-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-search {
+      flex: 1;
+      min-width: 200px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: var(--bg);
+      outline: none;
+    }
+
+    .filter-search:focus { border-color: var(--terracotta); }
+
+    .imp-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--navy);
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .section-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .sec-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .sec-pill:hover { border-color: var(--navy); }
+    .sec-pill.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+      font-weight: 600;
+    }
+
+    /* News Grid */
+    .news-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .news-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      transition: border-color 0.15s;
+    }
+
+    .news-card:hover { border-color: #CFC6B4; }
+
+    .news-card .card-title { font-size: 17px; margin-bottom: 8px; }
+
+    /* Two-column Watchlist & Trends */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+
+    .panel-card h3 {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      color: var(--navy);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14.5px;
+    }
+
+    .panel-list li::marker { color: var(--terracotta); font-weight: 700; }
+
+    .colophon {
+      margin-top: 44px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .cover-card { padding: 24px 20px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .two-col { grid-template-columns: 1fr; }
+      .brand-date { display: none; }
+      .font-toggle { display: none; }
+    }
+
+    @media print {
+      .topbar, .archive-sidebar, .sidebar-backdrop, .filter-bar, #gate-screen { display: none !important; }
+      body { background: #fff; }
+      .container { max-width: 100%; padding: 0; }
+    }
+  </style>
+</head>
+<body class="font-md">
+
+  <!-- ============ EXCLUSIVE CHINESE PASSCODE GATE ============ -->
+  <section id="gate-screen">
+    <div class="gate-card">
+      <div class="gate-kicker">GLOBAL MORNING BRIEF · PRIVATE ARCHIVE</div>
+      <h1 class="gate-title">全球事务晨报</h1>
+      <p class="gate-subtitle">专属私密阅览室 · 仅限授权收件人凭每日动态口令查阅</p>
+      <div class="gate-meta" id="vault-status">
+        <span class="gate-dot"></span>
+        <span>正在加载加密档案索引…</span>
+      </div>
+      <form class="gate-form" id="unlock-form">
+        <label class="gate-label" for="passcode-input">请输入今日邮件中的动态访问口令</label>
+        <input
+          id="passcode-input"
+          class="gate-input"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="例如：GM1226-XXXX-XXXX"
+          required
+        />
+        <button id="unlock-btn" class="gate-btn" type="submit">验证并解锁阅览</button>
+        <div id="gate-error" class="gate-error" role="alert"></div>
+      </form>
+      <div class="gate-footer">
+        全站新闻正文与往期索引均在浏览器端通过 AES-256-GCM 实时解密。<br/>
+        未输入有效动态口令前，页面不包含任何明文内容。
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MAIN MAGAZINE APP SHELL ============ -->
+  <div id="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="open-sidebar-btn" class="btn-ghost" type="button" aria-label="打开往期新闻侧栏">
+          <span>☰ 往期新闻</span>
+          <span id="sidebar-count" class="badge-count">0</span>
+        </button>
+      </div>
+      <div class="brand-center">
+        <span class="brand-title">全球事务晨报</span>
+        <span id="top-issue-date" class="brand-date"></span>
+      </div>
+      <div class="topbar-right">
+        <div class="font-toggle" role="group" aria-label="字号切换">
+          <button type="button" data-size="sm">小</button>
+          <button type="button" data-size="md" class="active">中</button>
+          <button type="button" data-size="lg">大</button>
+        </div>
+        <button id="lock-btn" class="btn-ghost" type="button">锁定退出</button>
+      </div>
+    </header>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="archive-sidebar" class="archive-sidebar" aria-label="往期新闻归档">
+      <div class="sidebar-header">
+        <h2>往期新闻归档</h2>
+        <button id="close-sidebar-btn" class="btn-ghost" type="button" style="padding:4px 10px;">✕</button>
+      </div>
+      <div class="sidebar-search-wrap">
+        <input id="archive-search" class="sidebar-search" type="search" placeholder="按日期或标题关键词检索往期…" />
+      </div>
+      <div id="archive-list" class="sidebar-list"></div>
+      <div class="sidebar-footer">
+        点击任意期号即可即时解密切换阅读；新期次随每日自动化推送自动追加。
+      </div>
+    </aside>
+
+    <main id="issue-root" class="container"></main>
+  </div>
+
+  <script>
+    const state = {
+      vault: null,
+      vaultKey: null,
+      archiveIndex: [],
+      currentIssue: null,
+      issueCache: new Map(),
+      activeSection: 'ALL',
+      highOnly: false,
+      keyword: ''
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function fromB64(str) {
+      const bin = atob(str);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    async function decryptJson(encObj, cryptoKey) {
+      const plainBuf = await window.crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: fromB64(encObj.iv) },
+        cryptoKey,
+        fromB64(encObj.ct)
+      );
+      return JSON.parse(new TextDecoder().decode(plainBuf));
+    }
+
+    async function tryUnlockWithPasscode(passcode) {
+      const normalized = passcode.trim().toUpperCase();
+      if (!normalized) throw new Error('请输入有效动态口令');
+      if (!state.vault) await loadVault();
+
+      const keyMat = await window.crypto.subtle.importKey(
+        'raw',
+        new TextEncoder().encode(normalized),
+        'PBKDF2',
+        false,
+        ['deriveKey']
+      );
+
+      for (const slot of state.vault.slots) {
+        try {
+          const kek = await window.crypto.subtle.deriveKey(
+            {
+              name: 'PBKDF2',
+              salt: fromB64(slot.salt),
+              iterations: slot.iterations,
+              hash: 'SHA-256'
+            },
+            keyMat,
+            { name: 'AES-GCM', length: 256 },
+            false,
+            ['decrypt']
+          );
+          const rawVaultKey = await window.crypto.subtle.decrypt(
+            { name: 'AES-GCM', iv: fromB64(slot.iv) },
+            kek,
+            fromB64(slot.ct)
+          );
+          const vaultKey = await window.crypto.subtle.importKey(
+            'raw',
+            rawVaultKey,
+            'AES-GCM',
+            false,
+            ['decrypt']
+          );
+          const archiveIndex = await decryptJson(state.vault.archive_index, vaultKey);
+          state.vaultKey = vaultKey;
+          state.archiveIndex = archiveIndex;
+          sessionStorage.setItem('gmb_passcode', normalized);
+          return true;
+        } catch {
+          // Try next active slot (supports rolling grace window)
+        }
+      }
+      return false;
+    }
+
+    async function loadVault() {
+      const res = await fetch(`./vault.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error('无法读取加密档案索引');
+      state.vault = await res.json();
+      const statusEl = $('vault-status');
+      statusEl.innerHTML = `<span class="gate-dot"></span><span>最新期号：${escapeHtml(state.vault.latest_date)} · 共收录 ${state.vault.issue_count} 期加密档案</span>`;
+    }
+
+    async function loadIssue(dateStr) {
+      const meta = state.archiveIndex.find((x) => x.date === dateStr) || state.archiveIndex[0];
+      if (!meta) return;
+
+      let issue = state.issueCache.get(meta.date);
+      if (!issue) {
+        $('issue-root').innerHTML = `<div class="empty-state">正在解密 ${escapeHtml(meta.date)} 期《全球事务晨报》…</div>`;
+        const res = await fetch(`./${meta.file}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`无法加载 ${meta.date} 期档案`);
+        const enc = await res.json();
+        issue = await decryptJson(enc, state.vaultKey);
+        state.issueCache.set(meta.date, issue);
+      }
+
+      state.currentIssue = issue;
+      state.activeSection = 'ALL';
+      state.highOnly = false;
+      state.keyword = '';
+      $('top-issue-date').textContent = `${issue.date} · ${issue.cutoff || ''}`;
+      renderSidebar($('archive-search').value);
+      renderIssue();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderSidebar(filterText = '') {
+      const q = filterText.trim().toLowerCase();
+      const list = state.archiveIndex.filter((item) =>
+        !q || item.date.includes(q) || (item.headline || '').toLowerCase().includes(q)
+      );
+      $('sidebar-count').textContent = state.archiveIndex.length;
+
+      if (list.length === 0) {
+        $('archive-list').innerHTML = `<div class="empty-state" style="padding:20px;">未找到匹配的往期档案</div>`;
+        return;
+      }
+
+      $('archive-list').innerHTML = list.map((item) => {
+        const active = state.currentIssue && state.currentIssue.date === item.date ? 'active' : '';
+        return `
+          <button class="archive-item ${active}" type="button" data-date="${escapeHtml(item.date)}">
+            <div class="archive-item-top">
+              <span class="archive-date">${escapeHtml(item.date)}</span>
+              <span class="archive-count">${item.item_count} 条</span>
+            </div>
+            <div class="archive-headline">${escapeHtml(item.headline || item.title)}</div>
+          </button>
+        `;
+      }).join('');
+
+      $('archive-list').querySelectorAll('.archive-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          loadIssue(btn.dataset.date);
+          closeSidebar();
+        });
+      });
+    }
+
+    function renderSources(sources) {
+      if (!sources || !sources.length) return '';
+      return `
+        <div class="sources-row">
+          <span class="sources-label">原始来源：</span>
+          ${sources.map((s) => `<a class="source-chip" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.name)} ↗</a>`).join('')}
+        </div>
+      `;
+    }
+
+    function renderNewsList() {
+      const issue = state.currentIssue;
+      if (!issue) return;
+      const q = state.keyword.trim().toLowerCase();
+      const filtered = (issue.items || []).filter((item) => {
+        if (state.activeSection !== 'ALL' && item.section !== state.activeSection) return false;
+        if (state.highOnly && item.importance !== '高') return false;
+        if (q) {
+          const hay = `${item.code} ${item.title} ${item.summary}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const target = $('news-list-container');
+      if (!target) return;
+      if (filtered.length === 0) {
+        target.innerHTML = `<div class="empty-state">当前筛选条件下暂无匹配新闻，可清空关键词或切换板块。</div>`;
+        return;
+      }
+
+      target.innerHTML = filtered.map((item) => {
+        const impClass = item.importance === '高' ? 'high' : 'mid';
+        return `
+          <article class="news-card">
+            <div class="card-meta-row">
+              <span class="pill-code">${escapeHtml(item.code)}</span>
+              <span class="pill-imp ${impClass}">重要度：${escapeHtml(item.importance)}</span>
+            </div>
+            <h3 class="card-title">${escapeHtml(item.title)}</h3>
+            <p class="card-body">${escapeHtml(item.summary)}</p>
+            ${renderSources(item.sources)}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderIssue() {
+      const issue = state.currentIssue;
+      if (!issue) return;
+
+      const root = $('issue-root');
+      root.innerHTML = `
+        <section class="cover-card">
+          <div class="cover-top-row">
+            <span>${escapeHtml(issue.date)} ｜ 截点：${escapeHtml(issue.cutoff || '北京时间 04:00')}</span>
+            <span class="cover-badge">${escapeHtml(issue.edition_badge || '专属网页版')}</span>
+          </div>
+          <div class="cover-kicker">${escapeHtml(issue.cover_kicker || '当日深度封面')}</div>
+          <h1 class="cover-headline">${escapeHtml(issue.cover_headline)}</h1>
+          <p class="cover-deck">${escapeHtml(issue.cover_deck || '')}</p>
+          <div class="stats-grid">
+            ${(issue.stats || []).map((st) => `
+              <div class="stat-box">
+                <div class="stat-val">${escapeHtml(st.value)}</div>
+                <div class="stat-lbl">${escapeHtml(st.label)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <div class="sec-head">
+          <h2>30 秒总览</h2>
+          <span class="sec-sub">当日全球核心脉络速览</span>
+        </div>
+        <section class="overview-card">
+          <ol class="overview-list">
+            ${(issue.overview_30s || []).map((line) => `<li>${escapeHtml(line)}</li>`).join('')}
+          </ol>
+        </section>
+
+        <div class="sec-head">
+          <h2>五项核心事件深度专题</h2>
+          <span class="sec-sub">高权重全球议题精析与一手溯源</span>
+        </div>
+        <section class="core-grid">
+          ${(issue.core_topics || []).map((t) => `
+            <article class="core-card">
+              <div class="card-meta-row">
+                <span class="pill-num">核心专题 ${escapeHtml(t.num)}</span>
+                <span class="pill-code">${escapeHtml(t.code)}</span>
+                <span class="pill-imp high">重要度：${escapeHtml(t.importance)}</span>
+              </div>
+              <h3 class="card-title">${escapeHtml(t.title)}</h3>
+              <p class="card-body">${escapeHtml(t.body)}</p>
+              ${renderSources(t.sources)}
+            </article>
+          `).join('')}
+        </section>
+
+        <div class="sec-head">
+          <h2>A–J 全板块核实新闻</h2>
+          <span class="sec-sub">支持按板块、重要度与关键词即时检索</span>
+        </div>
+        <div class="filter-bar">
+          <div class="filter-top">
+            <input id="issue-search" class="filter-search" type="search" placeholder="在本期新闻中检索关键词（如：AI、铜、通胀、霍尔木兹）…" />
+            <label class="imp-toggle">
+              <input id="high-only-check" type="checkbox" />
+              <span>仅看“高”重要度</span>
+            </label>
+          </div>
+          <div id="section-pills" class="section-pills">
+            <button type="button" class="sec-pill active" data-sec="ALL">全部板块</button>
+            ${(issue.sections || []).map((sec) => `<button type="button" class="sec-pill" data-sec="${escapeHtml(sec.id)}">${escapeHtml(sec.name)}</button>`).join('')}
+          </div>
+        </div>
+        <section id="news-list-container" class="news-list"></section>
+
+        <div class="sec-head">
+          <h2>未来 24–72 小时观察与跨事件趋势</h2>
+          <span class="sec-sub">前瞻监测节点与结构性判断</span>
+        </div>
+        <section class="two-col">
+          <div class="panel-card">
+            <h3>未来 24–72 小时关键观察节点</h3>
+            <ul class="panel-list">
+              ${(issue.watchlist || []).map((w) => `<li>${escapeHtml(w)}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="panel-card">
+            <h3>五项跨事件结构性趋势</h3>
+            <ol class="panel-list">
+              ${(issue.trends || []).map((tr) => `<li>${escapeHtml(tr)}</li>`).join('')}
+            </ol>
+          </div>
+        </section>
+
+        <footer class="colophon">
+          《全球事务晨报》私密网页实验版 · 仅供授权收件人个人学习与研究使用（非商用）· 所有外部来源均保留原始直达链接
+        </footer>
+      `;
+
+      $('issue-search').addEventListener('input', (e) => {
+        state.keyword = e.target.value;
+        renderNewsList();
+      });
+
+      $('high-only-check').addEventListener('change', (e) => {
+        state.highOnly = e.target.checked;
+        renderNewsList();
+      });
+
+      $('section-pills').querySelectorAll('.sec-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          $('section-pills').querySelectorAll('.sec-pill').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.activeSection = btn.dataset.sec;
+          renderNewsList();
+        });
+      });
+
+      renderNewsList();
+    }
+
+    function openSidebar() {
+      $('archive-sidebar').classList.add('open');
+      $('sidebar-backdrop').classList.add('open');
+    }
+
+    function closeSidebar() {
+      $('archive-sidebar').classList.remove('open');
+      $('sidebar-backdrop').classList.remove('open');
+    }
+
+    function showApp() {
+      $('gate-screen').style.display = 'none';
+      $('app-shell').style.display = 'block';
+    }
+
+    function lockApp() {
+      sessionStorage.removeItem('gmb_passcode');
+      state.vaultKey = null;
+      state.archiveIndex = [];
+      state.currentIssue = null;
+      state.issueCache.clear();
+      $('passcode-input').value = '';
+      $('gate-error').textContent = '';
+      $('app-shell').style.display = 'none';
+      $('gate-screen').style.display = 'flex';
+      closeSidebar();
+    }
+
+    // Wire UI Events
+    $('open-sidebar-btn').addEventListener('click', openSidebar);
+    $('close-sidebar-btn').addEventListener('click', closeSidebar);
+    $('sidebar-backdrop').addEventListener('click', closeSidebar);
+    $('lock-btn').addEventListener('click', lockApp);
+    $('archive-search').addEventListener('input', (e) => renderSidebar(e.target.value));
+
+    document.querySelectorAll('.font-toggle button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.font-toggle button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.body.className = `font-${btn.dataset.size}`;
+      });
+    });
+
+    $('unlock-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = $('unlock-btn');
+      const err = $('gate-error');
+      err.textContent = '';
+      btn.disabled = true;
+      btn.textContent = '正在校验并解密…';
+      try {
+        const ok = await tryUnlockWithPasscode($('passcode-input').value);
+        if (!ok) {
+          err.textContent = '口令无效或已过期，请核对最新一期邮件中的动态口令。';
+        } else {
+          showApp();
+          await loadIssue(state.vault.latest_date);
+        }
+      } catch (ex) {
+        err.textContent = ex.message || '解锁失败，请稍后重试。';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '验证并解锁阅览';
+      }
+    });
+
+    // Boot
+    (async function boot() {
+      try {
+        await loadVault();
+        const params = new URLSearchParams(window.location.search);
+        const urlCode = params.get('code');
+        const savedCode = sessionStorage.getItem('gmb_passcode');
+        const candidate = urlCode || savedCode;
+        if (candidate) {
+          $('passcode-input').value = candidate;
+          const ok = await tryUnlockWithPasscode(candidate);
+          if (ok) {
+            if (urlCode) {
+              history.replaceState({}, document.title, window.location.pathname);
+            }
+            showApp();
+            await loadIssue(state.vault.latest_date);
+          }
+        }
+      } catch (ex) {
+        $('vault-status').textContent = '档案索引加载失败，请刷新重试。';
+      }
+    })();
+  </script>
+</body>
+</html>
